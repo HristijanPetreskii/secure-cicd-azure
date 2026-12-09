@@ -46,6 +46,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 # --- Secrets management ----------------------------------------------------
 
 resource "azurerm_key_vault" "main" {
+  # checkov:skip=CKV2_AZURE_32: Private endpoint is out of scope for this demo (needs VNet and private DNS)
   name                = "kv-${var.project}-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -56,6 +57,8 @@ resource "azurerm_key_vault" "main" {
   purge_protection_enabled   = true
   soft_delete_retention_days = 7
   enable_rbac_authorization  = true
+
+  public_network_access_enabled = false
 
   network_acls {
     default_action = "Deny"
