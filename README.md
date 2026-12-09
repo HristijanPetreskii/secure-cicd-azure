@@ -3,7 +3,7 @@
 A small Python API wrapped in a security-focused CI/CD pipeline and Azure infrastructure defined as code.
 The application is intentionally tiny. The point of the project is the **pipeline and the controls around it**.
 
-![CI](https://github.com/<YOUR-USERNAME>/secure-cicd-azure/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/HristijanPetreskii/secure-cicd-azure/actions/workflows/ci.yml/badge.svg)
 
 ## What it demonstrates
 
